@@ -1,0 +1,35 @@
+<h1>course management</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button>Add course</button>
+</form>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>code</th>
+    <th>duration</th>
+    <th>fees</th>
+    <th>action</th>
+</tr>
+
+{% for c in courses %}
+<tr>
+    <td>{{c.name}}</td>
+    <td>{{c.code}}</td>
+    <td>{{c.duration}}</td>
+    <td>{{c.fees}}</td>
+    <td>
+        <a href="/update/{{c.id}}">Edit</a>
+        <a href="/delete/{{c.id}}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+
+<a href="/logout/">
+    <button>log out</button>
+</a>
